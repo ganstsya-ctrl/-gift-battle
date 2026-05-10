@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Premium Gift Battle</title>
+    <style>
+        :root { --main-gold: #ffcc00; --tg-blue: #2481cc; }
+        body { background: #0f0f1b; color: white; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        .stars-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('https://transparenttextures.com'); opacity: 0.3; z-index: -1; }
+        .header { position: absolute; top: 20px; font-weight: bold; font-size: 18px; color: var(--main-gold); text-shadow: 0 0 10px rgba(255,204,0,0.5); }
+        .balance { background: rgba(255,255,255,0.05); padding: 8px 20px; border-radius: 50px; border: 1px solid var(--main-gold); margin-top: 50px; font-size: 22px; font-weight: 800; color: var(--main-gold); }
+        .case-box { width: 220px; height: 220px; margin: 40px 0; background: linear-gradient(145deg, #1e1e30, #141421); border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 80px; box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,204,0,0.1); border: 2px solid rgba(255,255,255,0.05); transition: 0.3s; cursor: pointer; }
+        .case-box:active { transform: scale(0.95); box-shadow: 0 10px 20px rgba(0,0,0,0.8); }
+        .btn { background: linear-gradient(180deg, #3498db 0%, #2980b9 100%); border: none; padding: 18px 60px; color: white; border-radius: 18px; font-size: 20px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; box-shadow: 0 10px 25px rgba(41,128,185,0.4); }
+        .win-text { height: 30px; margin-top: 20px; font-size: 18px; color: #aaa; text-align: center; }
+        .shake { animation: shakeAnim 0.4s ease-in-out infinite; }
+        @keyframes shakeAnim { 0% { transform: rotate(0); } 25% { transform: rotate(5deg); } 50% { transform: rotate(0); } 75% { transform: rotate(-5deg); } 100% { transform: rotate(0); } }
+    </style>
+</head>
+<body>
+    <div class="stars-bg"></div>
+    <div class="header">GIFT BATTLE SIMULATOR</div>
+    <div class="balance">⭐ ∞ , 000</div>
+    <div id="case" class="case-box" onclick="openCase()">🎁</div>
+    <div id="win" class="win-text">Нажми, чтобы испытать удачу</div>
+    <button class="btn" onclick="openCase()">Открыть</button>
+
+    <script>
+        function openCase() {
+            const box = document.getElementById('case');
+            const winText = document.getElementById('win');
+            if (box.classList.contains('shake')) return;
+
+            box.classList.add('shake');
+            winText.innerText = "Генерация приза...";
+            
+            setTimeout(() => {
+                box.classList.remove('shake');
+                const items = ["💎 5000 STARS", "🐯 EPIC NFT", "⚡ PREMIUM 1 YEAR", "👑 GOLD CASE"];
+                const result = items[Math.floor(Math.random() * items.length)];
+                box.innerText = "✨";
+                winText.innerHTML = `<span style="color:white">ВЫПАЛО:</span> <br> <b style="color:#ffcc00; font-size:24px">${result}</b>`;
+                setTimeout(() => { box.innerText = "🎁"; }, 2000);
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
